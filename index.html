@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Portfolio | Dr. Jane Smith</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e3a8a',
+                        secondary: '#475569',
+                        accent: '#3b82f6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&display=swap');
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .publication-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .citation-count {
+            transition: all 0.3s ease;
+        }
+        
+        .publication-card:hover .citation-count {
+            background-color: #1e3a8a;
+            color: white;
+        }
+    </style>
+<script src="/_sdk/telemetry_sdk.js"></script></head>
+<body class="font-sans bg-gray-50 text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <a href="#" class="text-primary font-serif font-bold text-xl md:text-2xl">Dr. Jane Smith</a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-secondary hover:text-primary font-medium transition duration-300">About</a>
+                    <a href="#research" class="text-secondary hover:text-primary font-medium transition duration-300">Research</a>
+                    <a href="#publications" class="text-secondary hover:text-primary font-medium transition duration-300">Publications</a>
+                    <a href="#teaching" class="text-secondary hover:text-primary font-medium transition duration-300">Teaching</a>
+                    <a href="#contact" class="text-secondary hover:text-primary font-medium transition duration-300">Contact</a>
+                </div>
+                
+                <!-- Mobile Navigation Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4">
+                <a href="#about" class="block py-2 text-secondary hover:text-primary font-medium">About</a>
+                <a href="#research" class="block py-2 text-secondary hover:text-primary font-medium">Research</a>
+                <a href="#publications" class="block py-2 text-secondary hover:text-primary font-medium">Publications</a>
+                <a href="#teaching" class="block py-2 text-secondary hover:text-primary font-medium">Teaching</a>
+                <a href="#contact" class="block py-2 text-secondary hover:text-primary font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-primary to-blue-700 text-white py-16 md:py-24">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-2/3 mb-8 md:mb-0 md:pr-8">
+                    <h1 class="text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-4">Dr. Jane Smith</h1>
+                    <h2 class="text-xl md:text-2xl font-light mb-6">Associate Professor of Computer Science</h2>
+                    <p class="text-lg md:text-xl opacity-90 mb-8">Exploring the intersection of artificial intelligence and human-computer interaction at Stanford University.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="#contact" class="bg-white text-primary hover:bg-gray-100 px-6 py-3 rounded-md font-medium transition duration-300">Contact Me</a>
+                        <a href="#publications" class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-primary px-6 py-3 rounded-md font-medium transition duration-300">View Publications</a>
+                    </div>
+                </div>
+                <div class="md:w-1/3 flex justify-center">
+                    <div class="relative w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-white shadow-xl">
+                        <svg class="absolute inset-0 w-full h-full text-gray-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-2xl md:text-3xl font-serif font-bold mb-8 text-center">About Me</h2>
+                <div class="prose prose-lg max-w-none">
+                    <p class="mb-4">I am an Associate Professor in the Department of Computer Science at Stanford University, where I lead the Human-AI Interaction Lab. My research focuses on developing intelligent systems that can effectively collaborate with humans, with applications in healthcare, education, and assistive technologies.</p>
+                    <p class="mb-4">I received my Ph.D. in Computer Science from MIT in 2012, and my Bachelor's degree from UC Berkeley in 2007. Before joining Stanford, I was a Research Scientist at Google AI, where I worked on natural language understanding and dialogue systems.</p>
+                    <p class="mb-8">My work has been recognized with several awards, including an NSF CAREER Award, the AAAI New Faculty Highlights, and the CHI Best Paper Award.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                        <div class="bg-gray-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-3">Education</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <span class="text-primary mr-2">•</span>
+                                    <div>
+                                        <p class="font-medium">Ph.D. in Computer Science</p>
+                                        <p class="text-gray-600">MIT, 2012</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-primary mr-2">•</span>
+                                    <div>
+                                        <p class="font-medium">M.S. in Computer Science</p>
+                                        <p class="text-gray-600">MIT, 2010</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-primary mr-2">•</span>
+                                    <div>
+                                        <p class="font-medium">B.S. in Computer Science</p>
+                                        <p class="text-gray-600">UC Berkeley, 2007</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-3">Awards & Honors</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <span class="text-primary mr-2">•</span>
+                                    <div>
+                                        <p class="font-medium">NSF CAREER Award</p>
+                                        <p class="text-gray-600">2018</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-primary mr-2">•</span>
+                                    <div>
+                                        <p class="font-medium">AAAI New Faculty Highlights</p>
+                                        <p class="text-gray-600">2017</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-primary mr-2">•</span>
+                                    <div>
+                                        <p class="font-medium">CHI Best Paper Award</p>
+                                        <p class="text-gray-600">2016</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section id="research" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <h2 class="text-2xl md:text-3xl font-serif font-bold mb-8 text-center">Research Areas</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Research Area 1 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:-translate-y-2">
+                    <div class="h-3 bg-primary"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Human-AI Collaboration</h3>
+                        <p class="text-gray-600 mb-4">Developing intelligent systems that can effectively collaborate with humans in complex tasks, adapting to human preferences and capabilities.</p>
+                        <ul class="space-y-2 mb-4">
+                            <li class="flex items-start">
+                                <span class="text-primary mr-2">•</span>
+                                <span>Adaptive interfaces for mixed-initiative interaction</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-primary mr-2">•</span>
+                                <span>Explainable AI for collaborative decision making</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-primary mr-2">•</span>
+                                <span>Trust calibration in human-AI teams</span>
+                            </li>
+                        </ul>
+                        <a href="#" class="text-primary font-medium hover:underline inline-flex items-center">
+                            Learn more
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Research Area 2 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:-translate-y-2">
+                    <div class="h-3 bg-accent"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">AI in Healthcare</h3>
+                        <p class="text-gray-600 mb-4">Creating intelligent systems to support clinical decision-making, patient monitoring, and personalized healthcare interventions.</p>
+                        <ul class="space-y-2 mb-4">
+                            <li class="flex items-start">
+                                <span class="text-accent mr-2">•</span>
+                                <span>Clinical decision support systems</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-accent mr-2">•</span>
+                                <span>Remote patient monitoring with AI</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-accent mr-2">•</span>
+                                <span>Ethical considerations in healthcare AI</span>
+                            </li>
+                        </ul>
+                        <a href="#" class="text-accent font-medium hover:underline inline-flex items-center">
+                            Learn more
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Research Area 3 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:-translate-y-2">
+                    <div class="h-3 bg-indigo-600"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Intelligent Educational Systems</h3>
+                        <p class="text-gray-600 mb-4">Building adaptive learning technologies that personalize education and support both students and teachers.</p>
+                        <ul class="space-y-2 mb-4">
+                            <li class="flex items-start">
+                                <span class="text-indigo-600 mr-2">•</span>
+                                <span>Personalized learning pathways</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-indigo-600 mr-2">•</span>
+                                <span>Automated feedback generation</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-indigo-600 mr-2">•</span>
+                                <span>Learning analytics for educators</span>
+                            </li>
+                        </ul>
+                        <a href="#" class="text-indigo-600 font-medium hover:underline inline-flex items-center">
+                            Learn more
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <a href="#" class="inline-flex items-center bg-primary text-white hover:bg-primary/90 px-6 py-3 rounded-md font-medium transition duration-300">
+                    View All Research Projects
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <h2 class="text-2xl md:text-3xl font-serif font-bold mb-4 text-center">Publications</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">Selected peer-reviewed publications from my research. For a complete list, please visit my Google Scholar profile.</p>
+            
+            <div class="mb-8 flex justify-center">
+                <div class="inline-flex rounded-md shadow-sm" role="group">
+                    <button type="button" class="publication-filter active px-5 py-2 text-sm font-medium bg-primary text-white rounded-l-lg" data-filter="all">
+                        All
+                    </button>
+                    <button type="button" class="publication-filter px-5 py-2 text-sm font-medium bg-gray-100 text-gray-700 hover:bg-gray-200" data-filter="2023">
+                        2023
+                    </button>
+                    <button type="button" class="publication-filter px-5 py-2 text-sm font-medium bg-gray-100 text-gray-700 hover:bg-gray-200" data-filter="2022">
+                        2022
+                    </button>
+                    <button type="button" class="publication-filter px-5 py-2 text-sm font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-r-lg" data-filter="older">
+                        Older
+                    </button>
+                </div>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- Publication 1 -->
+                <div class="publication-card bg-white border border-gray-200 rounded-lg shadow-sm p-6 transition-all duration-300" data-year="2023">
+                    <div class="flex flex-col md:flex-row md:items-start">
+                        <div class="citation-count flex-shrink-0 mb-4 md:mb-0 md:mr-6 px-3 py-1 bg-gray-100 text-primary font-medium rounded-md text-center">
+                            <span class="block text-lg font-bold">42</span>
+                            <span class="text-xs">citations</span>
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-bold mb-2">Adaptive Interfaces for Human-AI Collaboration in Creative Tasks</h3>
+                            <p class="text-gray-600 mb-3">Smith, J., Johnson, A., Williams, R.</p>
+                            <p class="text-gray-700 mb-4">CHI Conference on Human Factors in Computing Systems (2023)</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">Human-AI Interaction</span>
+                                <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">Creativity Support</span>
+                                <span class="bg-purple-100 text-purple-800 text-xs font-medium px-2.5 py-0.5 rounded">User Studies</span>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                                    </svg>
+                                    PDF
+                                </a>
+                                <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    Code
+                                </a>
+                                <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z"></path>
+                                        <path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h8a2 2 0 00-2-2H5z"></path>
+                                    </svg>
+                                    Cite
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Publication 2 -->
+                <div class="publication-card bg-white border border-gray-200 rounded-lg shadow-sm p-6 transition-all duration-300" data-year="2022">
+                    <div class="flex flex-col md:flex-row md:items-start">
+                        <div class="citation-count flex-shrink-0 mb-4 md:mb-0 md:mr-6 px-3 py-1 bg-gray-100 text-primary font-medium rounded-md text-center">
+                            <span class="block text-lg font-bold">78</span>
+                            <span class="text-xs">citations</span>
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-bold mb-2">Explainable AI for Clinical Decision Support: A User-Centered Design Approach</h3>
+                            <p class="text-gray-600 mb-3">Smith, J., Chen, L., Garcia, M., Brown, K.</p>
+                            <p class="text-gray-700 mb-4">Journal of Biomedical Informatics (2022)</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded">Healthcare AI</span>
+                                <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded">Explainable AI</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">Clinical Workflows</span>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                                    </svg>
+                                    PDF
+                                </a>
+                                <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z"></path>
+                                        <path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h8a2 2 0 00-2-2H5z"></path>
+                                    </svg>
+                                    Cite
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Publication 3 -->
+                <div class="publication-card bg-white border border-gray-200 rounded-lg shadow-sm p-6 transition-all duration-300" data-year="2022">
+                    <div class="flex flex-col md:flex-row md:items-start">
+                        <div class="citation-count flex-shrink-0 mb-4 md:mb-0 md:mr-6 px-3 py-1 bg-gray-100 text-primary font-medium rounded-md text-center">
+                            <span class="block text-lg font-bold">36</span>
+                            <span class="text-xs">citations</span>
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-bold mb-2">Personalized Learning at Scale: Adaptive Educational Systems with Reinforcement Learning</h3>
+                            <p class="text-gray-600 mb-3">Smith, J., Taylor, P., Wilson, S.</p>
+                            <p class="text-gray-700 mb-4">International Conference on Learning Analytics & Knowledge (2022)</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded">Educational Technology</span>
+                                <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">Reinforcement Learning</span>
+                                <span class="bg-orange-100 text-orange-800 text-xs font-medium px-2.5 py-0.5 rounded">Personalization</span>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                                    </svg>
+                                    PDF
+                                </a>
+                                <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    Code
+                                </a>
+                                <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z"></path>
+                                        <path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h8a2 2 0 00-2-2H5z"></path>
+                                    </svg>
+                                    Cite
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Publication 4 -->
+                <div class="publication-card bg-white border border-gray-200 rounded-lg shadow-sm p-6 transition-all duration-300" data-year="older">
+                    <div class="flex flex-col md:flex-row md:items-start">
+                        <div class="citation-count flex-shrink-0 mb-4 md:mb-0 md:mr-6 px-3 py-1 bg-gray-100 text-primary font-medium rounded-md text-center">
+                            <span class="block text-lg font-bold">124</span>
+                            <span class="text-xs">citations</span>
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-bold mb-2">Trust Calibration in Human-AI Teams: A Framework and Experimental Evaluation</h3>
+                            <p class="text-gray-600 mb-3">Smith, J., Lee, D., Martinez, A.</p>
+                            <p class="text-gray-700 mb-4">ACM Transactions on Interactive Intelligent Systems (2020)</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">Human-AI Interaction</span>
+                                <span class="bg-purple-100 text-purple-800 text-xs font-medium px-2.5 py-0.5 rounded">Trust</span>
+                                <span class="bg-pink-100 text-pink-800 text-xs font-medium px-2.5 py-0.5 rounded">Team Collaboration</span>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                                    </svg>
+                                    PDF
+                                </a>
+                                <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z"></path>
+                                        <path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h8a2 2 0 00-2-2H5z"></path>
+                                    </svg>
+                                    Cite
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-10 text-center">
+                <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-primary hover:text-primary/80 font-medium">
+                    <svg class="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
+                    </svg>
+                    View Complete Publication List on Google Scholar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teaching Section -->
+    <section id="teaching" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <h2 class="text-2xl md:text-3xl font-serif font-bold mb-8 text-center">Teaching</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Current Courses -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <svg class="w-6 h-6 mr-2 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Current Courses
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Course 1 -->
+                        <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-primary">
+                            <h4 class="font-bold text-lg mb-2">CS 422: Human-AI Interaction</h4>
+                            <p class="text-gray-600 mb-4">Fall 2023 | Graduate | Tuesdays & Thursdays 2:00-3:30 PM</p>
+                            <p class="text-gray-700 mb-4">This course explores the design and evaluation of interactive systems that involve artificial intelligence components, focusing on how to create effective partnerships between humans and AI.</p>
+                            <div class="flex space-x-3">
+                                <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                                    </svg>
+                                    Syllabus
+                                </a>
+                                <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V8z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    Course Materials
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Course 2 -->
+                        <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-accent">
+                            <h4 class="font-bold text-lg mb-2">CS 101: Introduction to AI Ethics</h4>
+                            <p class="text-gray-600 mb-4">Fall 2023 | Undergraduate | Mondays & Wednesdays 10:00-11:30 AM</p>
+                            <p class="text-gray-700 mb-4">This course introduces students to the ethical considerations in artificial intelligence, including fairness, accountability, transparency, and societal impact.</p>
+                            <div class="flex space-x-3">
+                                <a href="#" class="text-accent hover:text-accent/80 font-medium text-sm inline-flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                                    </svg>
+                                    Syllabus
+                                </a>
+                                <a href="#" class="text-accent hover:text-accent/80 font-medium text-sm inline-flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V8z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    Course Materials
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Previous Courses -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <svg class="w-6 h-6 mr-2 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                        Previous Courses
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Previous Course 1 -->
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <h4 class="font-bold text-lg mb-2">CS 380: Machine Learning for Healthcare</h4>
+                            <p class="text-gray-600 mb-2">Spring 2023 | Graduate</p>
+                            <p class="text-gray-700 mb-3">Application of machine learning techniques to healthcare problems, with a focus on clinical decision support, patient monitoring, and personalized medicine.</p>
+                            <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                                </svg>
+                                Course Archive
+                            </a>
+                        </div>
+                        
+                        <!-- Previous Course 2 -->
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <h4 class="font-bold text-lg mb-2">CS 290: User Interface Design</h4>
+                            <p class="text-gray-600 mb-2">Fall 2022 | Undergraduate</p>
+                            <p class="text-gray-700 mb-3">Principles and methods for designing effective user interfaces, including user-centered design, prototyping, and evaluation techniques.</p>
+                            <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                                </svg>
+                                Course Archive
+                            </a>
+                        </div>
+                        
+                        <!-- Previous Course 3 -->
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <h4 class="font-bold text-lg mb-2">CS 520: Advanced Topics in Human-Computer Interaction</h4>
+                            <p class="text-gray-600 mb-2">Spring 2022 | Graduate</p>
+                            <p class="text-gray-700 mb-3">Seminar course covering recent research in HCI, with a focus on intelligent interactive systems and computational interaction.</p>
+                            <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                                </svg>
+                                Course Archive
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <h2 class="text-2xl md:text-3xl font-serif font-bold mb-8 text-center">Contact</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Contact Information -->
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-6">Contact Information</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                                <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">Email</p>
+                                <a href="mailto:jane.smith@stanford.edu" class="text-primary hover:underline">jane.smith@stanford.edu</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                                <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">Phone</p>
+                                <p>(650) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                                <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">Office</p>
+                                <p>Gates Computer Science Building<br>Room 420<br>Stanford, CA 94305</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                                <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">Office Hours</p>
+                                <p>Tuesdays: 3:30 - 5:00 PM<br>Thursdays: 10:00 - 11:30 AM<br>Or by appointment</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-medium mb-3">Connect with me</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-600 hover:text-primary transition-colors duration-300">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="text-gray-600 hover:text-primary transition-colors duration-300">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723 10.054 10.054 0 01-3.127 1.184 4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="text-gray-600 hover:text-primary transition-colors duration-300">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="text-gray-600 hover:text-primary transition-colors duration-300">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2.917 16.083c-2.258 0-4.083-1.825-4.083-4.083s1.825-4.083 4.083-4.083c1.103 0 2.024.402 2.735 1.067l-1.107 1.068c-.304-.292-.834-.63-1.628-.63-1.394 0-2.531 1.155-2.531 2.579 0 1.424 1.138 2.579 2.531 2.579 1.616 0 2.224-1.162 2.316-1.762h-2.316v-1.4h3.855c.036.204.064.408.064.677.001 2.332-1.563 3.988-3.919 3.988zm9.917-3.5h-1.75v1.75h-1.167v-1.75h-1.75v-1.166h1.75v-1.75h1.167v1.75h1.75v1.166z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h3 class="text-xl font-bold mb-6">Send Me a Message</h3>
+                    
+                    <form id="contact-form" class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-primary focus:border-primary">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-primary focus:border-primary">
+                        </div>
+                        
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+                            <input type="text" id="subject" name="subject" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-primary focus:border-primary">
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-primary focus:border-primary"></textarea>
+                        </div>
+                        
+                        <div class="pt-2">
+                            <button type="submit" class="w-full bg-primary text-white hover:bg-primary/90 px-6 py-3 rounded-md font-medium transition duration-300">
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div id="form-success" class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-md">
+                        Thank you for your message! I'll get back to you as soon as possible.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h2 class="text-2xl font-serif font-bold">Dr. Jane Smith</h2>
+                    <p class="text-gray-400 mt-2">Associate Professor of Computer Science</p>
+                    <p class="text-gray-400">Stanford University</p>
+                </div>
+                
+                <div class="flex flex-col md:flex-row md:space-x-12 space-y-6 md:space-y-0">
+                    <div>
+                        <h3 class="text-lg font-bold mb-3">Quick Links</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#about" class="text-gray-400 hover:text-white transition-colors duration-300">About</a></li>
+                            <li><a href="#research" class="text-gray-400 hover:text-white transition-colors duration-300">Research</a></li>
+                            <li><a href="#publications" class="text-gray-400 hover:text-white transition-colors duration-300">Publications</a></li>
+                            <li><a href="#teaching" class="text-gray-400 hover:text-white transition-colors duration-300">Teaching</a></li>
+                            <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors duration-300">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-lg font-bold mb-3">Resources</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Lab Website</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Department</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">University</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Google Scholar</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">&copy; 2023 Dr. Jane Smith. All rights reserved.</p>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723 10.054 10.054 0 01-3.127 1.184 4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2.917 16.083c-2.258 0-4.083-1.825-4.083-4.083s1.825-4.083 4.083-4.083c1.103 0 2.024.402 2.735 1.067l-1.107 1.068c-.304-.292-.834-.63-1.628-.63-1.394 0-2.531 1.155-2.531 2.579 0 1.424 1.138 2.579 2.531 2.579 1.616 0 2.224-1.162 2.316-1.762h-2.316v-1.4h3.855c.036.204.064.408.064.677.001 2.332-1.563 3.988-3.919 3.988zm9.917-3.5h-1.75v1.75h-1.167v-1.75h-1.75v-1.166h1.75v-1.75h1.167v1.75h1.75v1.166z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    
